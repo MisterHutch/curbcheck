@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080B12"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>CurbCheck</title>
+  <link rel="manifest" href="/static/manifest.json"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <div class="logo">🏠 CurbCheck</div>
+  <button class="nav-btn" id="savedBtn" onclick="showSaved()">Saved <span id="savedCount" class="badge">0</span></button>
+</header>
+
+<!-- ── Main Scan View ── -->
+<main class="main" id="scanView">
+  <div class="hero">
+    <p class="hero-sub">Point, tap, price.</p>
+    <button class="scan-btn" id="scanBtn" onclick="scanLocation()">
+      <span class="scan-icon">📍</span>
+      <span class="scan-label">Scan My Location</span>
+    </button>
+    <p class="hint" id="hintText">Tap to look up the home nearest you</p>
+  </div>
+</main>
+
+<!-- ── Loading State ── -->
+<div class="overlay hidden" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <p class="loading-msg" id="loadingMsg">Getting your location…</p>
+  </div>
+</div>
+
+<!-- ── Property Card ── -->
+<div class="sheet hidden" id="propertySheet">
+  <div class="sheet-handle" onclick="closeSheet()"></div>
+
+  <div class="sheet-scroll">
+    <!-- Address + Zillow link -->
+    <div class="prop-header">
+      <div>
+        <div class="prop-address" id="propAddress">—</div>
+        <a class="prop-zillow-link" id="propZillowLink" href="#" target="_blank" rel="noopener">View on Zillow →</a>
+      </div>
+      <button class="save-btn" id="saveBtn" onclick="saveProperty()">♡</button>
+    </div>
+
+    <!-- Price range + confidence -->
+    <div class="price-block">
+      <div class="price-range" id="priceRange">—</div>
+      <div class="price-zestimate" id="priceZestimate"></div>
+      <div class="confidence-row">
+        <div class="confidence-dots" id="confidenceDots"></div>
+        <span class="confidence-label" id="confidenceLabel">—</span>
+      </div>
+      <div class="price-source" id="priceSource"></div>
+    </div>
+
+    <!-- Property details -->
+    <div class="detail-chips" id="detailChips"></div>
+
+    <!-- Price per sqft -->
+    <div class="ppsf-row" id="ppsfRow" style="display:none">
+      <div class="ppsf-item">
+        <div class="ppsf-val" id="ppsfVal">—</div>
+        <div class="ppsf-lbl">This home $/sqft</div>
+      </div>
+      <div class="ppsf-divider"></div>
+      <div class="ppsf-item">
+        <div class="ppsf-val" id="ppsfAvg">—</div>
+        <div class="ppsf-lbl">Area avg $/sqft</div>
+      </div>
+    </div>
+
+    <!-- Last sold -->
+    <div class="section" id="lastSoldSection" style="display:none">
+      <div class="section-label">LAST SOLD</div>
+      <div class="last-sold" id="lastSold">—</div>
+    </div>
+
+    <!-- Confidence reasons -->
+    <div class="section" id="confidenceSection">
+      <div class="section-label">PRICE CONFIDENCE</div>
+      <ul class="reasons-list" id="reasonsList"></ul>
+    </div>
+
+    <!-- Comps -->
+    <div class="section" id="compsSection" style="display:none">
+      <div class="section-label">RECENT NEARBY SALES <span class="section-note" id="compsCount"></span></div>
+      <div id="compsList"></div>
+    </div>
+
+    <!-- Price history -->
+    <div class="section" id="historySection" style="display:none">
+      <div class="section-label">PRICE HISTORY</div>
+      <div id="historyList"></div>
+    </div>
+
+    <!-- Data disclaimer -->
+    <div class="disclaimer" id="disclaimer"></div>
+
+    <!-- Actions -->
+    <div class="sheet-actions">
+      <button class="btn-secondary" onclick="closeSheet()">← New Scan</button>
+      <button class="btn-primary" id="openZillowBtn" onclick="openZillow()">Open Zillow</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Saved Properties Panel ── -->
+<div class="sheet hidden" id="savedSheet">
+  <div class="sheet-handle" onclick="closeSaved()"></div>
+  <div class="saved-header">
+    <h2>Saved Properties</h2>
+    <button class="close-btn" onclick="closeSaved()">✕</button>
+  </div>
+  <div class="sheet-scroll" id="savedList">
+    <div class="empty-state">No saved properties yet.<br>Hit ♡ on any scan to save it.</div>
+  </div>
+</div>
+
+<!-- ── Toast ── -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
